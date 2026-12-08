@@ -8,7 +8,7 @@ someone edits them.
 
 Update the docs in the same pull request when you change:
 
-- `fdo.json`: parameters, bounds, defaults, inputs, outputs or resources;
+- `model-card.json`: parameters, bounds, defaults, inputs, outputs or resources;
 - the container contract: file names, columns, exit codes or `--check-config`;
 - error messages, axis handling or the gap policy;
 - the forecast statistic, interval or clamping rule;
@@ -70,7 +70,7 @@ The build fails on dead internal links. Also check:
 
 - every `blob/main/<path>#L<n>` citation points at a file that exists and a line
   that is within the file;
-- every parameter in `fdo.json` still appears in
+- every parameter in `model-card.json` still appears in
   `01-getting-started/configuration.md`;
 - every Mermaid block still parses (the build does not catch this);
 - the rendered pages look right in the browser.

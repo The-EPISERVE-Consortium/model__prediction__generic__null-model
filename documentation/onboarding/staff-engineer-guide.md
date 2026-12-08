@@ -141,7 +141,7 @@ flowchart LR
 The dominant cost is reading the parquet file; the forecast itself is
 microseconds. The declared 250m CPU / 256Mi / 5s is therefore a pipeline
 statement, not a compute statement
-([`fdo.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L111-L117)).
+([`model-card.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L111-L117)).
 This is why the model is a good canary: if it takes longer than a few seconds,
 the problem is the platform, not the model.
 
@@ -172,7 +172,7 @@ flowchart TD
     class A,B,C,D,E,F,G,H dark
 ```
 
-<!-- Sources: fdo.json:31-67, README.md:164-172 -->
+<!-- Sources: model-card.json:31-67, README.md:164-172 -->
 
 The boundary is deliberate: `statistic` is an enum, not a plugin point. A drift
 model or a seasonal-naive model changes the hypothesis and belongs in its own
@@ -190,4 +190,4 @@ repository with its own card, not behind a flag here.
 
 - [`src/model.py`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py)
 - [`src/series.py`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/series.py)
-- [`fdo.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json)
+- [`model-card.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json)

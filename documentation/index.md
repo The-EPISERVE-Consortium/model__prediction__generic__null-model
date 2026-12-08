@@ -11,7 +11,7 @@ series, computes one statistic of a trailing window (`mean`, `median` or
 window's empirical 10th and 90th percentiles. It has no weights, no training, no
 network access and no GPU — it is the performance floor that every real model
 must beat, and a five-second end-to-end check of the model-runner pipeline
-([`fdo.json:119-127`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L119-L127)).
+([`model-card.json:119-127`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L119-L127)).
 
 ## Quick start
 
@@ -126,7 +126,7 @@ flowchart TD
 | `src/config_schema.py` | Loads `episerve:parameters` from the card and validates `config.json` | [`src/config_schema.py:102`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/config_schema.py#L102) |
 | `src/series.py` | X-axis extrapolation and target gap handling | [`src/series.py:136`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/series.py#L136) |
 | `src/model.py` | Point statistic, empirical quantiles, output frame | [`src/model.py:49`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py#L49) |
-| `fdo.json` | Model card: parameters, I/O, resources, documentation | [`fdo.json:31`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L31) |
+| `model-card.json` | Model card: parameters, I/O, resources, documentation | [`model-card.json:31`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L31) |
 | `Dockerfile` | `python:3.11-slim` image, entrypoint `src/run.py` | [`Dockerfile:1-10`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/Dockerfile#L1-L10) |
 | `.github/workflows/publish.yml` | Card validation, in-image tests, GHCR push | [`.github/workflows/publish.yml:17`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/.github/workflows/publish.yml#L17) |
 

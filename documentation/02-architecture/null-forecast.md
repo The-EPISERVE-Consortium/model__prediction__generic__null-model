@@ -134,7 +134,7 @@ erDiagram
     }
 ```
 
-<!-- Sources: src/model.py:103-114, fdo.json:94-108 -->
+<!-- Sources: src/model.py:103-114, model-card.json:94-108 -->
 
 Column names are taken from the input series, so the model is dataset-agnostic
 ([`src/model.py:103-104`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py#L103-L104)).
@@ -167,4 +167,4 @@ library, and it should not trust its caller
 
 - [`src/model.py`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py)
 - [`tests/test_model.py`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/tests/test_model.py)
-- [`fdo.json:119-127`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L119-L127)
+- [`model-card.json:119-127`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L119-L127)

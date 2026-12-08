@@ -51,7 +51,7 @@ flowchart LR
 | `tests/test_series.py` | Keep | Locks axis and gap behaviour |
 | `tests/test_config_schema.py` | Keep, extend | Ties the card to the code |
 | `tests/test_model.py` | **Replace** | Tests for your method |
-| `fdo.json` | Edit | Name, parameters, I/O, resources, documentation |
+| `model-card.json` | Edit | Name, parameters, I/O, resources, documentation |
 | `Dockerfile`, `requirements*.txt` | Edit | Your runtime and dependencies |
 | `.github/workflows/publish.yml` | Keep | Card check, in-image tests, GHCR |
 | `documentation/` | Edit | Keep the pages truthful |
@@ -70,7 +70,7 @@ def forecast(
     y_series: pd.Series,      # history target, may contain NaN
     prediction_length: int,   # H
     row_offset: int = 0,      # absolute row index of the first history row
-    **parameters,             # declared in fdo.json
+    **parameters,             # declared in model-card.json
 ) -> pd.DataFrame:
     ...
 ```
@@ -120,7 +120,7 @@ The invariants that make the adapter work:
 | Never read beyond the history window | Future leakage inflates the score |
 | Respect `maxHorizon` | Memory/runtime blow-up in the Job |
 
-Source: [`fdo.json:94-108`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L94-L108),
+Source: [`model-card.json:94-108`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L94-L108),
 [`src/model.py:76-97`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py#L76-L97).
 
 ## Swapping in a sophisticated method
@@ -178,7 +178,7 @@ Two details decide whether this is honest:
 
 ```mermaid
 flowchart LR
-    A["fdo.json"] --> B["config_schema<br>validates"]
+    A["model-card.json"] --> B["config_schema<br>validates"]
     B --> C["run.py<br>passes parameters"]
     C --> D["your forecast()"]
     D --> E["tests<br>assert contract"]
@@ -187,19 +187,19 @@ flowchart LR
     class A,B,C,D,E dark
 ```
 
-<!-- Sources: fdo.json:31-67, src/config_schema.py:102-134 -->
+<!-- Sources: model-card.json:31-67, src/config_schema.py:102-134 -->
 
 For each new parameter, declare type, bounds, default and a description in
 `episerve:parameters`. If it is the horizon, history or offset, add it to
 `episerve:task.parameterRoles` so the benchmark workflow prefills it
-([`fdo.json:24-28`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L24-L28)).
+([`model-card.json:24-28`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L24-L28)).
 Update `tests/test_config_schema.py` in the same change; it is the guard that
 keeps the card and the code from drifting.
 
 If the method needs more runtime or memory, change `episerve:resources`. If it
 needs network access or weights, set `network: true` and document why — the
 default is an offline, self-contained image
-([`fdo.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L111-L117)).
+([`model-card.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L111-L117)).
 
 ## Test the core, not the platform
 
@@ -234,7 +234,7 @@ sequenceDiagram
     participant CKAN as CKAN
 
     Dev->>CI: push main / tag vX.Y.Z
-    CI->>CI: validate fdo.json + pytest in image
+    CI->>CI: validate model-card.json + pytest in image
     CI->>GHCR: push :latest / :vX.Y.Z
     Dev->>Runner: trigger run with image + config
     Runner-->>CKAN: first successful run registers the model
@@ -260,14 +260,14 @@ to show exactly the benchmark input at the pinned commit.
 | Return a fixed interval width | Coverage/interval score become meaningless |
 | Ignore `maxHorizon` | OOM or timeout in Kubernetes |
 
-Source: [`fdo.json:31-35`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L31-L35),
+Source: [`model-card.json:31-35`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L31-L35),
 [`src/run.py:100-125`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/run.py#L100-L125),
 [`README.md:164-172`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/README.md#L164-L172).
 
 ## Checklist
 
 - [ ] Rename the image, repository and card `name`/`url`.
-- [ ] Declare parameters, roles, resources and I/O in `fdo.json`.
+- [ ] Declare parameters, roles, resources and I/O in `model-card.json`.
 - [ ] Replace `src/model.py`, keep the signature and output schema.
 - [ ] Reuse `series.py` for axis and gaps.
 - [ ] Add core tests; keep CLI, series and card tests green.
@@ -293,5 +293,5 @@ For an agent-oriented, file-by-file brief, see
 ## References
 
 - [`MODEL_TEMPLATE.md`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/MODEL_TEMPLATE.md)
-- [`fdo.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json)
+- [`model-card.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json)
 - [`src/model.py`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py)

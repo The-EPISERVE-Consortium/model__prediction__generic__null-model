@@ -38,7 +38,7 @@ sequenceDiagram
     R->>FS: write input/config.json + input.parquet
     R->>C: start image with entrypoint python src/run.py
     C->>FS: read config.json
-    C->>C: validate against fdo.json
+    C->>C: validate against model-card.json
     alt config invalid
         C-->>R: exit 1 + ERROR lines on stderr
     else config valid
@@ -58,7 +58,7 @@ sequenceDiagram
 
 A flat JSON object. Unknown keys are **errors**, not warnings, because the card
 sets `additionalProperties: false`
-([`fdo.json:31-35`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L31-L35)).
+([`model-card.json:31-35`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L31-L35)).
 The schema, bounds and defaults are documented in
 [Configuration](./configuration.md).
 
@@ -195,5 +195,5 @@ In the container there is no `./work`, so the fallback is `/work`. Locally,
 ## References
 
 - [`src/run.py`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/run.py)
-- [`fdo.json:69-108`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L69-L108) — input/output declarations
+- [`model-card.json:69-108`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L69-L108) — input/output declarations
 - [`Dockerfile`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/Dockerfile)

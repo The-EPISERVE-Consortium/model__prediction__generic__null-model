@@ -177,7 +177,7 @@ classDiagram
   input is more useful than a window-size error caused by the same file.
 - **Cross-field rule after loading.** `history_length + offset ≤ rows` cannot be
   checked without the row count, which is why it lives in `run.py` rather than in
-  the JSON Schema ([`fdo.json:63-66`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L63-L66)).
+  the JSON Schema ([`model-card.json:63-66`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L63-L66)).
 - **Forecast before output directory creation.** `output/` is only created after
   a successful forecast, so a failed run does not leave an empty directory that
   could be mistaken for success ([`src/run.py:143`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/run.py#L143)).

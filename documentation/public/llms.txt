@@ -14,7 +14,7 @@
 - [Execution Pipeline](https://the-episerve-consortium.github.io/model__prediction__generic__null-model/02-architecture/execution-pipeline): main() step by step and every failure path.
 - [Time Axis and Target Handling](https://the-episerve-consortium.github.io/model__prediction__generic__null-model/02-architecture/series-handling): datetime/timedelta/numeric/string axes and gap policy.
 - [The Null Forecast](https://the-episerve-consortium.github.io/model__prediction__generic__null-model/02-architecture/null-forecast): point statistic, empirical quantiles, clamping.
-- [Model Card and Config Validation](https://the-episerve-consortium.github.io/model__prediction__generic__null-model/02-architecture/model-card-and-validation): fdo.json as the source of truth.
+- [Model Card and Config Validation](https://the-episerve-consortium.github.io/model__prediction__generic__null-model/02-architecture/model-card-and-validation): model-card.json as the source of truth.
 
 ## Getting Started
 
@@ -38,5 +38,5 @@
 ## Optional
 
 - [Repository README](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/README.md): install, run, release.
-- [Model card](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json): machine-readable contract.
+- [Model card](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json): machine-readable contract.
 - [Catalogue](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/documentation/catalogue.json): machine-readable wiki structure.

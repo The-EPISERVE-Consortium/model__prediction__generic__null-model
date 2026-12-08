@@ -53,7 +53,7 @@ Two ideas make the rest of the codebase legible:
    files into two clean `Series`; everything after exists to turn one number into
    a TSV ([`src/run.py:121-145`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/run.py#L121-L145)).
 2. **The card is the contract.** User-facing parameter bounds live in
-   `fdo.json` and are enforced through `jsonschema`; a few structural constants
+   `model-card.json` and are enforced through `jsonschema`; a few structural constants
    (`MIN_CONTEXT`, `MAX_PREDICTION_STEPS`) are mirrored in the card and checked
    by the tests
    ([`src/config_schema.py:38-72`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/config_schema.py#L38-L72)).
@@ -157,7 +157,7 @@ This is the most common non-trivial change, and it touches five places:
 
 | Step | File | Why |
 |---|---|---|
-| 1. Declare it | `fdo.json` → `episerve:parameters.properties` | The card is the source of truth |
+| 1. Declare it | `model-card.json` → `episerve:parameters.properties` | The card is the source of truth |
 | 2. Give it a default/bounds | same block | Validation and API prefill |
 | 3. Read it | `src/run.py:84-87` | Pass it to the model |
 | 4. Implement it | `src/model.py` or `src/series.py` | Behaviour |
@@ -165,7 +165,7 @@ This is the most common non-trivial change, and it touches five places:
 
 ```mermaid
 flowchart LR
-    A["fdo.json"] --> B["config_schema<br>validates"]
+    A["model-card.json"] --> B["config_schema<br>validates"]
     B --> C["run.py<br>resolves"]
     C --> D["model/series<br>uses"]
     D --> E["tests<br>assert"]
@@ -174,7 +174,7 @@ flowchart LR
     class A,B,C,D,E dark
 ```
 
-<!-- Sources: fdo.json:31-67, src/run.py:84-87, tests/test_config_schema.py:22-63 -->
+<!-- Sources: model-card.json:31-67, src/run.py:84-87, tests/test_config_schema.py:22-63 -->
 
 `tests/test_config_schema.py:22-63` is the guard that keeps the card and the
 Python constants in sync; if you add a bound, add it there too.
@@ -213,7 +213,7 @@ pytest tests/test_model.py::test_quantiles_are_empirical_quantiles_of_the_window
 | **Direct forecast** | Compute once, repeat; no feedback of predictions |
 | **Recursive forecast** | Feed each prediction back into the window (not implemented) |
 | **Null model** | A baseline with no trend/seasonality/covariates |
-| **Model card** | `fdo.json`, the machine-readable contract |
+| **Model card** | `model-card.json`, the machine-readable contract |
 | **`episerve:parameters`** | The JSON Schema inside the card |
 
 ## Contribution workflow
@@ -221,7 +221,7 @@ pytest tests/test_model.py::test_quantiles_are_empirical_quantiles_of_the_window
 1. Branch from `main`.
 2. Make the smallest change that satisfies the card.
 3. `ruff check src tests`, `mypy src`, `pytest tests/ -v --cov=src` — all green.
-4. `episerve-validate fdo.json` if the card changed.
+4. `episerve-validate model-card.json` if the card changed.
 5. Open a PR; CI runs the card check and the in-image tests.
 6. Merge; `main` publishes `:latest` automatically.
 
@@ -249,7 +249,7 @@ stateDiagram-v2
 | `src/series.py` | 257 | axis and gap edge cases |
 | `src/model.py` | 116 | forecast arithmetic |
 | `src/config_schema.py` | 134 | validation and messages |
-| `fdo.json` | 128 | the contract |
+| `model-card.json` | 128 | the contract |
 | `tests/test_run.py` | 232 | end-to-end expectations |
 
 ## Related Pages

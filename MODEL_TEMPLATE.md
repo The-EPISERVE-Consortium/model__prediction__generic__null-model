@@ -29,7 +29,7 @@ Keep that boundary; it is what makes the model testable and portable.
   performs no file I/O, no network, no environment reads and no global mutation.
 - **Output schema:** one row per forecast step, the x column, the target point,
   `<target>_q10`, `<target>_q90`; `x_auto_converted` only for a string axis.
-- **Card is the contract:** `fdo.json` declares parameters, inputs, outputs,
+- **Card is the contract:** `model-card.json` declares parameters, inputs, outputs,
   resources and documentation; the API server and benchmark workflow read it.
 - **Card/code agreement:** `tests/test_config_schema.py` ties bounds and
   constants to the card; keep it green.
@@ -51,7 +51,7 @@ Keep that boundary; it is what makes the model testable and portable.
 | `src/model.py` | **Replace** | Your forecasting method |
 | `tests/test_run.py`, `test_series.py`, `test_config_schema.py` | **Keep, extend** | Contract tests |
 | `tests/test_model.py` | **Replace/extend** | Tests for your method |
-| `fdo.json` | **Edit** | Name, parameters, I/O, resources, docs |
+| `model-card.json` | **Edit** | Name, parameters, I/O, resources, docs |
 | `Dockerfile`, `requirements*.txt` | **Edit** | Your dependencies |
 | `.github/workflows/publish.yml` | **Keep** | Card check, in-image tests, GHCR |
 | `documentation/` | **Edit** | Keep the docs truthful |
@@ -59,7 +59,7 @@ Keep that boundary; it is what makes the model testable and portable.
 
 ## Agent workflow
 
-1. **Read first:** `fdo.json`, `src/model.py`, `src/series.py`,
+1. **Read first:** `model-card.json`, `src/model.py`, `src/series.py`,
    `tests/test_model.py`, `README.md`. Do not infer the contract from filenames.
 2. **Resolve the task before coding.** Ask the user, or read the benchmark:
    - forecast / nowcast / classification?
@@ -118,7 +118,7 @@ Keep that boundary; it is what makes the model testable and portable.
 
 - [ ] `ruff check src tests` and `mypy src` pass.
 - [ ] `pytest tests/ -v --cov=src` passes (coverage ≥ 95%).
-- [ ] `fdo.json` validates against the model-card spec.
+- [ ] `model-card.json` validates against the model-card spec.
 - [ ] `--check-config` accepts the example config and rejects unknown keys.
 - [ ] The image builds and runs the container contract end to end.
 - [ ] The card and the code agree on bounds and constants.

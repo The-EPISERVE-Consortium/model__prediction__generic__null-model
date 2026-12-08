@@ -135,7 +135,7 @@ flowchart TD
 
 Two design choices stand out:
 
-1. **The card job is separate.** An invalid `fdo.json` fails a visible check but
+1. **The card job is separate.** An invalid `model-card.json` fails a visible check but
    does not block the image, so a documentation fix can ship independently
    ([`.github/workflows/publish.yml:18-24`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/.github/workflows/publish.yml#L18-L24)).
 2. **Tests run inside the built image**, not on the runner
@@ -154,7 +154,7 @@ The null model has no weights to pin.
 | Step | Command | Result |
 |---|---|---|
 | 1. Checks + tests | `ruff check src tests && mypy src && pytest tests/ -v --cov=src` | 83 passed, coverage ≥ 95% |
-| 2. Card | `episerve-validate fdo.json` | 0 errors |
+| 2. Card | `episerve-validate model-card.json` | 0 errors |
 | 3. Image | `docker build -t … .` | local image |
 | 4. Publish | `git push origin main` | `:latest` on GHCR |
 | 5. Version | `git tag v0.1.0 && git push origin v0.1.0` | `:v0.1.0` + `:latest` |

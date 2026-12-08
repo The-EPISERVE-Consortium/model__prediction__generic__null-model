@@ -21,7 +21,7 @@ and replace the core:
 | Keep | Replace |
 |---|---|
 | `run.py`, `config_schema.py`, `series.py` | `src/model.py` — your method |
-| `Dockerfile`, CI, contract tests | `fdo.json` — parameters, I/O, resources |
+| `Dockerfile`, CI, contract tests | `model-card.json` — parameters, I/O, resources |
 | `documentation/` structure | the pages describing the method |
 
 The core must stay a pure `forecast(x, y, prediction_length, row_offset=0, **params)` that
@@ -87,7 +87,7 @@ column's name):
 
 ## Config
 
-The accepted keys are declared in [`fdo.json`](fdo.json), the model card
+The accepted keys are declared in [`model-card.json`](model-card.json), the model card
 (`episerve:parameters`). `src/config_schema.py` loads that declaration and
 `src/run.py` checks `config.json` against it at startup with `jsonschema`:
 required keys, types, bounds, enum values and no undeclared keys. Optional keys
@@ -114,14 +114,14 @@ no data and loads no model.
 
 ## Model card
 
-[`fdo.json`](fdo.json) follows the EPISERVE
+[`model-card.json`](model-card.json) follows the EPISERVE
 [model-card v1 spec](https://github.com/The-EPISERVE-Consortium/episerve_specs/blob/main/src/episerve_specs/specs/model_card/README.md).
 It declares the parameters, the input and output columns, the resources
 (`network: false`) and the documentation. CI validates it; locally:
 
 ```bash
-pip install "git+https://github.com/The-EPISERVE-Consortium/episerve_specs@v0.9.0"
-episerve-validate fdo.json
+pip install "git+https://github.com/The-EPISERVE-Consortium/episerve_specs@v0.18.2"
+episerve-validate model-card.json
 ```
 
 The platform reads the card from this repository (the sync flow stores its

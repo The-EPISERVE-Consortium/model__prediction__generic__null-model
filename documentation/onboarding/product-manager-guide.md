@@ -32,7 +32,7 @@ flowchart LR
     class R,P,L,Q,C,F,M dark
 ```
 
-<!-- Sources: README.md:1-12, fdo.json:119-127 -->
+<!-- Sources: README.md:1-12, model-card.json:119-127 -->
 
 | User | Job to be done | What they get |
 |---|---|---|
@@ -58,7 +58,7 @@ sequenceDiagram
     B-->>U: rank, error, coverage, interval score
 ```
 
-<!-- Sources: README.md:120-127, fdo.json:18-29 -->
+<!-- Sources: README.md:120-127, model-card.json:18-29 -->
 
 The user never edits code. They choose a dataset and a horizon; the platform
 fills in the history window and runs the container.
@@ -80,7 +80,7 @@ flowchart TD
     class A,B,C,D,E,F,G,H dark
 ```
 
-<!-- Sources: fdo.json:18-29, fdo.json:69-108 -->
+<!-- Sources: model-card.json:18-29, model-card.json:69-108 -->
 
 | Capability | Available | Notes |
 |---|---|---|
@@ -120,8 +120,8 @@ next to any result.
 | Does it need credentials? | No |
 | What does it keep? | Nothing after the run; the platform stores the output |
 
-Source: [`fdo.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L111-L117),
-[`fdo.json:123`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L123).
+Source: [`model-card.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L111-L117),
+[`model-card.json:123`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L123).
 
 ## FAQ
 
@@ -148,7 +148,7 @@ message ([`src/series.py:22-25`](https://github.com/The-EPISERVE-Consortium/mode
 
 **How long does a run take?**
 About five seconds, with no GPU and no network
-([`fdo.json:116`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L116)).
+([`model-card.json:116`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L116)).
 
 **Can we change the history length?**
 Yes, it is a run parameter. The platform can prefill it from the benchmark, and
@@ -165,4 +165,4 @@ the chosen value should be recorded with the result.
 ## References
 
 - [`README.md`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/README.md)
-- [`fdo.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json)
+- [`model-card.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json)

@@ -11,7 +11,7 @@ The model has no hyperparameters to tune beyond the ones that define the
 forecast question itself: *how much history*, *how far ahead*, *which statistic*.
 Everything else is fixed by the null hypothesis. The card declares exactly four
 keys, and `config_schema.py` refuses anything else
-([`fdo.json:31-67`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L31-L67)).
+([`model-card.json:31-67`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L31-L67)).
 
 | Key | Required | Type | Bounds | Default | Meaning |
 |---|---|---|---|---|---|
@@ -20,7 +20,7 @@ keys, and `config_schema.py` refuses anything else
 | `prediction_offset` | no | integer | ≥ 0 | 0 | Rows skipped at the end (back-testing) |
 | `statistic` | no | string | `mean`, `median`, `last` | `mean` | Which window statistic to repeat |
 
-Source: [`fdo.json:35-61`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L35-L61).
+Source: [`model-card.json:35-61`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L35-L61).
 
 ## The window equation
 
@@ -41,7 +41,7 @@ flowchart LR
     class H,O,E,P,F dark
 ```
 
-<!-- Sources: src/run.py:113-125, fdo.json:40 -->
+<!-- Sources: src/run.py:113-125, model-card.json:40 -->
 
 Two constraints follow:
 
@@ -76,7 +76,7 @@ sequenceDiagram
 The two-stage check is deliberate: the per-key schema runs before any data
 exists (API server, `--check-config`), and the cross-field rule runs inside the
 container where the row count is known
-([`fdo.json:63-66`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L63-L66)).
+([`model-card.json:63-66`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L63-L66)).
 
 ## Back-testing with `prediction_offset`
 
@@ -90,7 +90,7 @@ flowchart LR
     B -. "held-out truth" .-> P
 ```
 
-<!-- Sources: src/run.py:121-125, fdo.json:49-55 -->
+<!-- Sources: src/run.py:121-125, model-card.json:49-55 -->
 
 With `prediction_offset=8`, the model forecasts the 8 rows it skipped, so the
 output can be compared directly with known values.
@@ -154,7 +154,7 @@ Uses the last 34 rows, writes 8 rows, all with the same point and interval.
 
 Skips the last 8 rows, forecasts them from the preceding 34, so the result can
 be compared with the held-out truth
-([`fdo.json:49-55`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L49-L55)).
+([`model-card.json:49-55`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L49-L55)).
 
 ### Minimum viable config
 
@@ -174,6 +174,6 @@ be compared with the held-out truth
 
 ## References
 
-- [`fdo.json:31-67`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L31-L67)
+- [`model-card.json:31-67`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L31-L67)
 - [`src/config_schema.py`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/config_schema.py)
 - [`src/run.py:84-98`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/run.py#L84-L98)

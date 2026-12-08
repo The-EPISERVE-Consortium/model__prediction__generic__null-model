@@ -16,15 +16,15 @@ no covariates ([`src/model.py:1-10`](https://github.com/The-EPISERVE-Consortium/
 It has a second job: because it is tiny and deterministic, it is the cheapest
 possible end-to-end test of the model-runner pipeline. If a platform change
 breaks image pull, config parsing, parquet reading or TSV output, this model
-fails first and loudly ([`fdo.json:121`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L121)).
+fails first and loudly ([`model-card.json:121`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L121)).
 
 | Question | Answer | Source |
 |---|---|---|
 | What does it predict? | One statistic of the trailing window, repeated for every step | [`src/model.py:90`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py#L90) |
 | Is the forecast flat? | Yes, by design: point and interval are identical in every row | [`src/model.py:106-114`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py#L106-L114) |
 | Does it emit uncertainty? | Yes: empirical q10/q90 of the same window | [`src/model.py:92`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py#L92) |
-| Does it train or download? | No: zero parameters, no network | [`fdo.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L111-L117) |
-| What does it cost? | 250m CPU, 256Mi memory, ~5 s | [`fdo.json:112-116`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L112-L116) |
+| Does it train or download? | No: zero parameters, no network | [`model-card.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L111-L117) |
+| What does it cost? | 250m CPU, 256Mi memory, ~5 s | [`model-card.json:112-116`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L112-L116) |
 
 ## Where it sits
 
@@ -43,7 +43,7 @@ flowchart LR
     class API,PF,K8S,IMG,LF,CKAN,LB dark
 ```
 
-<!-- Sources: fdo.json:8-16, .github/workflows/publish.yml:15, README.md:120-127 -->
+<!-- Sources: model-card.json:8-16, .github/workflows/publish.yml:15, README.md:120-127 -->
 
 The model itself only knows about `/work/input` and `/work/output`. Everything
 else — pulling the input, pushing the predictions, registering the run — is the
@@ -110,7 +110,7 @@ horizon feeds back into the history, which is what makes the line flat.
 | `last` | Final observation | Pure persistence is the right null | Ignores everything before the last point |
 
 Source: [`src/model.py:27-46`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py#L27-L46),
-[`fdo.json:56-61`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L56-L61).
+[`model-card.json:56-61`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L56-L61).
 
 On the AMELAG SARS-CoV-2 benchmark, the choice is dramatic: a 34-week `mean`
 gives MAE 8,866 and full interval coverage, while a 50-week `median` gives a
@@ -141,5 +141,5 @@ the window length are therefore tuned together, not independently.
 ## References
 
 - [`README.md`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/README.md)
-- [`fdo.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json)
+- [`model-card.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json)
 - [`src/model.py`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/model.py)

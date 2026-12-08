@@ -12,7 +12,7 @@ recent window of data, computes one summary number — the average, the median, 
 the latest value — and predicts that the future will stay at that level. It also
 reports a plausible range around that number. It trains nothing, downloads
 nothing, and runs in about five seconds on a quarter of a CPU
-([`fdo.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L111-L117)).
+([`model-card.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L111-L117)).
 
 Its value is not accuracy. Its value is **comparability**: it gives every
 benchmark a defensible floor, so a leaderboard can say "this model beats doing
@@ -37,7 +37,7 @@ flowchart LR
     class B,C,D,E,LB,REL,COV,SC dark
 ```
 
-<!-- Sources: fdo.json:18-29, README.md:1-12 -->
+<!-- Sources: model-card.json:18-29, README.md:1-12 -->
 
 | Capability | Business effect |
 |---|---|
@@ -62,7 +62,7 @@ flowchart TD
     class A,B,C,D,E,F,G,H dark
 ```
 
-<!-- Sources: fdo.json:111-117 -->
+<!-- Sources: model-card.json:111-117 -->
 
 The cost model is linear in the number of runs and effectively zero per run.
 The dominant cost is orchestration overhead (scheduling a Kubernetes Job), not
@@ -80,7 +80,7 @@ it.
 | String axes produce non-date labels | Medium | Low | `x_auto_converted` makes the convention explicit |
 | Leaderboard dominated by tuned baselines | Medium | Medium | Report ranks by multiple metrics; document tuning |
 
-Sources: [`fdo.json:119-127`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L119-L127),
+Sources: [`model-card.json:119-127`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L119-L127),
 [`src/series.py:22-25`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/series.py#L22-L25),
 [`README.md:164-172`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/README.md#L164-L172).
 
@@ -105,7 +105,7 @@ flowchart LR
     class I,A,B,C,V dark
 ```
 
-<!-- Sources: README.md:1-12, fdo.json:18-29 -->
+<!-- Sources: README.md:1-12, model-card.json:18-29 -->
 
 The effort is already sunk and the maintenance surface is four small Python
 files plus one JSON card. The return is a permanent, auditable floor for every
@@ -136,5 +136,5 @@ savings.
 
 ## References
 
-- [`fdo.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json)
+- [`model-card.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json)
 - [`README.md`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/README.md)

@@ -1,6 +1,6 @@
 ---
 title: Model Card and Config Validation
-description: How fdo.json becomes the single source of truth for parameters, inputs, outputs and validation.
+description: How model-card.json becomes the single source of truth for parameters, inputs, outputs and validation.
 ---
 
 # Model Card and Config Validation
@@ -9,9 +9,9 @@ description: How fdo.json becomes the single source of truth for parameters, inp
 
 The platform needs to know three things before it can run a model: what
 parameters it accepts, what files it reads, and what it writes. In EPISERVE those
-are declared once in `fdo.json`, the **model card**, which follows the
+are declared once in `model-card.json`, the **model card**, which follows the
 [model-card v1 spec](https://github.com/The-EPISERVE-Consortium/episerve_specs/blob/main/src/episerve_specs/specs/model_card/README.md)
-([`fdo.json:1-7`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L1-L7)).
+([`model-card.json:1-7`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L1-L7)).
 
 The card is not documentation that happens to be machine-readable; it is the
 input to the validator. `config_schema.py` loads `episerve:parameters` from the
@@ -23,19 +23,19 @@ logic.
 
 | Card section | Consumer | Source |
 |---|---|---|
-| `episerve:task` | API server, benchmark workflow | [`fdo.json:18-29`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L18-L29) |
-| `episerve:parameters` | `config_schema.validate_config` | [`fdo.json:31-67`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L31-L67) |
-| `episerve:inputs` | runner preflight | [`fdo.json:69-92`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L69-L92) |
-| `episerve:outputs` | runner postflight, scoring | [`fdo.json:94-109`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L94-L109) |
-| `episerve:resources` | Kubernetes Job spec | [`fdo.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L111-L117) |
-| `episerve:documentation` | catalog / model page | [`fdo.json:119-127`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L119-L127) |
+| `episerve:task` | API server, benchmark workflow | [`model-card.json:18-29`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L18-L29) |
+| `episerve:parameters` | `config_schema.validate_config` | [`model-card.json:31-67`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L31-L67) |
+| `episerve:inputs` | runner preflight | [`model-card.json:69-92`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L69-L92) |
+| `episerve:outputs` | runner postflight, scoring | [`model-card.json:94-109`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L94-L109) |
+| `episerve:resources` | Kubernetes Job spec | [`model-card.json:111-117`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L111-L117) |
+| `episerve:documentation` | catalog / model page | [`model-card.json:119-127`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L119-L127) |
 
 ## Validation flow
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant Card as fdo.json
+    participant Card as model-card.json
     participant CS as config_schema
     participant V as Draft202012Validator
     participant Run as run.main
@@ -64,7 +64,7 @@ The two error classes are deliberately distinct:
 | `SchemaError` | The card is missing, not JSON, or not a valid JSON Schema | Maintainer |
 | validation errors | The user's `config.json` is wrong | Caller |
 
-`run.py` reports them differently: a card problem says *"model card (fdo.json)
+`run.py` reports them differently: a card problem says *"model card (model-card.json)
 parameters are invalid"*, a config problem prints each user-facing message
 ([`src/run.py:74-82`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/run.py#L74-L82)).
 
@@ -104,16 +104,16 @@ classDiagram
     Parameters --> Statistic
 ```
 
-<!-- Sources: fdo.json:31-67 -->
+<!-- Sources: model-card.json:31-67 -->
 
 Two details are worth calling out:
 
 - **`additionalProperties: false`** makes unknown keys an error. This is why a
   typo such as `history_lenght` fails loudly instead of silently using the
-  default ([`fdo.json:34`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L34)).
+  default ([`model-card.json:34`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L34)).
 - **`rules`** is not JSON Schema; it is a list of human-readable cross-field
   constraints that `run.py` enforces after loading data
-  ([`fdo.json:63-66`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L63-L66)).
+  ([`model-card.json:63-66`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L63-L66)).
 
 ## How errors become readable
 
@@ -179,7 +179,7 @@ all four keys, with `prediction_offset=0` and `statistic="mean"`
 ```mermaid
 flowchart TD
     P["push / PR"] --> C["job: model-card"]
-    C --> A["The-EPISERVE-Consortium/episerve_specs@v0.9.0"]
+    C --> A["The-EPISERVE-Consortium/episerve_specs@v0.18.2"]
     A --> R{"valid?"}
     R -- yes --> OK["green check"]
     R -- no --> ERR["red check, image still builds"]
@@ -196,15 +196,15 @@ but does not block a code fix from shipping
 Locally:
 
 ```bash
-pip install "git+https://github.com/The-EPISERVE-Consortium/episerve_specs@v0.9.0"
-episerve-validate fdo.json
+pip install "git+https://github.com/The-EPISERVE-Consortium/episerve_specs@v0.18.2"
+episerve-validate model-card.json
 ```
 
 ## Parameter roles
 
 `episerve:task.parameterRoles` tells the benchmark workflow which parameters to
 prefill from the dataset split
-([`fdo.json:24-28`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json#L24-L28)):
+([`model-card.json:24-28`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json#L24-L28)):
 
 | Role | Parameter | Used for |
 |---|---|---|
@@ -225,6 +225,6 @@ parameter names.
 
 ## References
 
-- [`fdo.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/fdo.json)
+- [`model-card.json`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/model-card.json)
 - [`src/config_schema.py`](https://github.com/The-EPISERVE-Consortium/model__prediction__generic__null-model/blob/main/src/config_schema.py)
 - [EPISERVE model-card v1 spec](https://github.com/The-EPISERVE-Consortium/episerve_specs/blob/main/src/episerve_specs/specs/model_card/README.md)

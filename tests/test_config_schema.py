@@ -1,6 +1,6 @@
 """Tests for the card-driven config validation and the card itself.
 
-The last group doubles as a lint of ``fdo.json``: a malformed card, or one
+The last group doubles as a lint of ``model-card.json``: a malformed card, or one
 that drifts from the model constants, fails the build.
 """
 
@@ -49,7 +49,7 @@ def test_card_bounds_match_model_constants():
 
 
 def test_card_max_horizon_matches_the_parameter_bound():
-    card = json.loads((REPO_ROOT / "fdo.json").read_text())
+    card = json.loads((REPO_ROOT / "model-card.json").read_text())
     assert (
         card["episerve:task"]["maxHorizon"]
         == card["episerve:parameters"]["properties"]["prediction_length"]["maximum"]
@@ -57,7 +57,7 @@ def test_card_max_horizon_matches_the_parameter_bound():
 
 
 def test_card_is_probabilistic_and_declares_quantiles():
-    card = json.loads((REPO_ROOT / "fdo.json").read_text())
+    card = json.loads((REPO_ROOT / "model-card.json").read_text())
     assert card["episerve:task"]["probabilistic"] is True
     roles = [column["role"] for column in card["episerve:outputs"][0]["columns"]]
     assert roles.count("quantile") == 2
@@ -149,7 +149,7 @@ def test_all_errors_are_reported():
     ],
 )
 def test_malformed_cards_are_rejected(tmp_path, card):
-    path = tmp_path / "fdo.json"
+    path = tmp_path / "model-card.json"
     path.write_text(json.dumps(card))
     with pytest.raises(SchemaError):
         load_parameters(path)
@@ -161,7 +161,7 @@ def test_missing_card_is_rejected(tmp_path):
 
 
 def test_invalid_json_card_is_rejected(tmp_path):
-    path = tmp_path / "fdo.json"
+    path = tmp_path / "model-card.json"
     path.write_text("{ not json")
     with pytest.raises(SchemaError):
         load_parameters(path)

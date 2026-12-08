@@ -14,7 +14,7 @@
 - [Execution Pipeline](02-architecture/execution-pipeline.md): main() step by step and every failure path.
 - [Time Axis and Target Handling](02-architecture/series-handling.md): datetime/timedelta/numeric/string axes and gap policy.
 - [The Null Forecast](02-architecture/null-forecast.md): point statistic, empirical quantiles, clamping.
-- [Model Card and Config Validation](02-architecture/model-card-and-validation.md): fdo.json as the source of truth.
+- [Model Card and Config Validation](02-architecture/model-card-and-validation.md): model-card.json as the source of truth.
 
 ## Getting Started
 
@@ -38,5 +38,5 @@
 ## Optional
 
 - [Repository README](../README.md): install, run, release.
-- [Model card](../fdo.json): machine-readable contract.
+- [Model card](../model-card.json): machine-readable contract.
 - [Catalogue](catalogue.json): machine-readable wiki structure.

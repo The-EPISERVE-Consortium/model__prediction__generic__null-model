@@ -145,7 +145,7 @@ def absolute(target: str, page_rel: str) -> str:
     repo_path = resolved.startswith("../")
     while resolved.startswith("../"):
         resolved = resolved[3:]
-    if repo_path or resolved in {"README.md", "fdo.json", "MODEL_TEMPLATE.md"}:
+    if repo_path or resolved in {"README.md", "model-card.json", "MODEL_TEMPLATE.md"}:
         url = f"{REPO}/blob/{BRANCH}/{resolved}"
     elif resolved.endswith(".md"):
         url = f"{SITE}/{resolved[:-3]}" if resolved != "index.md" else f"{SITE}/"

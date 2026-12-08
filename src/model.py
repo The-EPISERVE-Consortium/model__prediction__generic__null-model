@@ -17,7 +17,7 @@ from series import MIN_CONTEXT, future_values, prepare_target
 #: Statistics the model can repeat.
 STATISTICS = ("mean", "median", "last")
 
-#: Largest supported horizon; must match ``maxHorizon`` in ``fdo.json``.
+#: Largest supported horizon; must match ``maxHorizon`` in ``model-card.json``.
 MAX_PREDICTION_STEPS = 512
 
 #: Quantile levels of the output interval.
