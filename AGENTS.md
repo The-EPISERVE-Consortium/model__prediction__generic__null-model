@@ -34,7 +34,7 @@ pytest tests/test_model.py -v
 pytest tests/test_run.py::test_predictions_are_written_with_the_expected_values -v
 ```
 
-Tests are the contract. `tests/test_config_schema.py` asserts that `fdo.json`
+Tests are the contract. `tests/test_config_schema.py` asserts that `model-card.json`
 bounds match the Python constants; update it when you change either side.
 
 ## Structure
@@ -42,10 +42,10 @@ bounds match the Python constants; update it when you change either side.
 | Path | Purpose |
 |---|---|
 | `src/run.py` | entry point, I/O, window selection, exit codes |
-| `src/config_schema.py` | loads `episerve:parameters` from `fdo.json`, validates config |
+| `src/config_schema.py` | loads `episerve:parameters` from `model-card.json`, validates config |
 | `src/series.py` | x-axis extrapolation, target gap filling |
 | `src/model.py` | point statistic, empirical quantiles, output frame |
-| `fdo.json` | model card — the machine-readable contract |
+| `model-card.json` | model card — the machine-readable contract |
 | `tests/` | pytest suite, one file per module plus CLI tests |
 
 ## Code style
@@ -66,7 +66,7 @@ bounds match the Python constants; update it when you change either side.
 
 ## Boundaries
 
-- ✅ Always: run `pytest tests/ -v` before committing; keep `fdo.json` and the
+- ✅ Always: run `pytest tests/ -v` before committing; keep `model-card.json` and the
   code in sync; cite file:line in docs.
 - ⚠️ Ask first: changing the null hypothesis (adding trend/seasonality/covariates),
   renaming parameters, changing the output schema.

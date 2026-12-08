@@ -19,7 +19,7 @@ Folder-specific context for the pytest suite. See the root `AGENTS.md`.
 - Assert on message substrings (`needle`) rather than full strings where the
   wording may evolve.
 - Every new parameter or bound needs a test in `test_config_schema.py` that ties
-  `fdo.json` to the implementation.
+  `model-card.json` to the implementation.
 
 ## Commands
 

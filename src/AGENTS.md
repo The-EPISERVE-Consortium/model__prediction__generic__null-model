@@ -8,7 +8,7 @@ project-wide commands and boundaries.
 | File | Role |
 |---|---|
 | `run.py` | CLI entry point; reads `/work`, validates, slices the window, writes TSV |
-| `config_schema.py` | Loads `episerve:parameters` from `../fdo.json`, validates with jsonschema |
+| `config_schema.py` | Loads `episerve:parameters` from `../model-card.json`, validates with jsonschema |
 | `series.py` | Axis extrapolation (`future_values`) and target preparation (`prepare_target`) |
 | `model.py` | `forecast()`: point statistic, q10/q90, clamping, output rows |
 
@@ -20,7 +20,7 @@ project-wide commands and boundaries.
   `ERROR:` lines. Never print tracebacks.
 - Keep `model.py` pure: no file I/O, no environment reads, no globals.
 - Constants that also appear in the card (`MIN_CONTEXT`, `MAX_PREDICTION_STEPS`)
-  must stay in sync with `fdo.json`; `tests/test_config_schema.py` checks this.
+  must stay in sync with `model-card.json`; `tests/test_config_schema.py` checks this.
 
 ## Testing
 
